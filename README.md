@@ -1,0 +1,25 @@
+# Kinh Dịch · Bàn quẻ và phòng thực nghiệm tam phân
+
+[Truy cập bàn quẻ](https://xulytiengviet.github.io/KinhDich/). Chọn một trong 64 quẻ theo thứ tự Văn Vương, gieo sáu hào bằng ba đồng xu, hoặc nhập mã hai ký hiệu để khảo sát các quẻ tương thích. Câu hỏi chiêm nghiệm là lời biên soạn cho trang.
+
+## Quy ước có thể kiểm tra
+
+- Đọc hào từ dưới lên. Ba hào đầu tạo nội quái, ba hào sau tạo ngoại quái. Trong bảng Văn Vương, hàng là ngoại quái, cột là nội quái. Mỗi hào cổ điển nhận −1 (âm) hoặc +1 (dương).
+- Mô hình mở rộng thêm 0 cho trạng thái trung gian. Một bộ ba có 27 trạng thái, trong đó 8 trạng thái thuần âm/dương là bát quái. Với k hào trung gian, có đúng 2^k quẻ cổ điển tương thích.
+- Với ba trit a,b,c từ dưới lên, chỉ số bằng 9(a+1)+3(b+1)+(c+1). Bảng chữ gồm a…z rồi đến dấu cách (hiện là ␠). Mã hai ký hiệu ghi nội rồi ngoại, gồm 729 khả năng. Số Văn Vương được tra bảng độc lập với chỉ số Base27.
+- Ví dụ quẻ Thái (11) có Càn dưới và Khôn trên. Ba hào dương cho chỉ số 26, ba hào âm cho 0, mã ␠a. Đảo hai ký hiệu được a␠, quẻ Bĩ (12).
+- Khi gieo, mỗi đồng xu nhận 2 hoặc 3 điểm với xác suất bằng nhau. Tổng 6 là âm động, 7 dương tĩnh, 8 âm tĩnh, 9 dương động. Quẻ biến đảo đúng các hào động. Biến số “động” giữ riêng chiều âm/dương ban đầu. Khi người dùng sửa hào, kết quả gieo cũ được xóa.
+- Hà Đồ được trình bày bằng năm cặp lẻ/chẵn. Lạc Thư dùng phương Nam ở trên. Quy ước thực nghiệm riêng của trang đặt trit đầu vào hàng, trit thứ hai vào cột, trit cuối vào tầng (mỗi tọa độ cộng 1 cho chỉ số mảng hoặc cộng 2 để hiển thị tầng 1–3). Thí dụ bộ ba âm, âm, âm ở ô 4 tầng 1. Hà Đồ và Lạc Thư cung cấp hai cách nhìn biểu tượng. Phép gán tọa độ là thiết kế hiện đại của dự án.
+- Nhãn CVNSS4.0 là tên quẻ tiếng Việt viết thường đã chuyển mã theo từng tiếng. Trường verified ghi kết quả giải mã ngược và đối chiếu chính tả. Nhãn này độc lập với mã hai ký hiệu biểu diễn sáu hào.
+
+## Chạy và tái tạo
+
+Yêu cầu Node.js 18+ để kiểm thử. Chạy `node test.mjs`. Để mở giao diện, chạy `python -m http.server 8000` từ thư mục kho và vào http://localhost:8000. Trang tĩnh dùng ES modules, không cần cài thư viện.
+
+Tái tạo labels.mjs từ [B27 tại commit f2aa247](https://github.com/xulytiengviet/B27/tree/f2aa2474dfdd962ccc8841c488ec2a643bc20398) bằng `node scripts/labels.cjs ../B27/cvnss.cjs`. Bảng chữ và thứ tự trit theo b27.cjs của commit này. CVNSS4.0 do Trần Tư Bình và Kiều Trường Lâm phát kiến.
+
+## Tài liệu đối chiếu
+
+- [64 quẻ, hào và nội/ngoại quái](https://toea.com/i-ching-hexagrams).
+- [S.-C. Chiou và R. Krishnamurti, Unraveling Feng Shui](https://www.andrew.cmu.edu/course/48-747/subFrames/readings/Chiou%26Krishnamurti.UnravelingFengShui.pdf), mục 2.2.1, hình Hà Đồ và Lạc Thư.
+- [dendrite, mleku](https://git.nostrdev.com/mleku/dendrite) là đầu mối cho ý tưởng trit trung gian theo mô tả người dùng cung cấp. Máy chủ từ chối truy cập lúc triển khai. Lõi trong kho này được viết độc lập.
