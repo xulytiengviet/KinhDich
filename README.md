@@ -50,3 +50,7 @@ Giao diện chính: [Ma trận Cửu Huyền](https://xulytiengviet.github.io/Ki
 ## Kiểu chữ và Unicode
 
 Giao diện sử dụng Google Noto Sans cho nội dung và điều khiển, Noto Serif cho tiêu đề, với font dự phòng hệ thống. HTML UTF-8, lang=vi; nguồn văn bản được chuẩn hóa NFC, không xóa dấu. Mã Base27 vẫn kiểm tra đúng bảng chữ ASCII sau chuẩn hóa. CI kiểm tra NFC và tương đương NFC/NFD cho tiếng Việt. Google Fonts dùng CDN; nếu không có mạng, dùng font hệ thống, do đó hình thức có thể khác. Không dùng giãn chữ âm cho tiêu đề.
+
+## Việt Dịch Huyền Giải — 越易玄解 · Không gian tín ngưỡng cá nhân
+
+Trang chủ có tôn chỉ, huyền sử 12 thiên, huyền kệ, chín tầng tu dưỡng, Tam Sinh mỗi ngày và Cửu Huyền 81 quẻ để chiêm nghiệm. Huyền văn là sáng tác hiện đại, không phải tư liệu cổ, không tự nhận là tôn giáo được công nhận. Việc thực hành tự nguyện; tôn trọng các truyền thống khác; không thu thập dữ liệu tín ngưỡng hoặc dự báo số phận. Lõi đại số VTTC và Cửu Huyền vẫn được bảo toàn, tách biệt với huyền văn. `faith.mjs` chỉ cung cấp điều khiển đọc và câu hỏi tự suy ngẫm tại trình duyệt.
