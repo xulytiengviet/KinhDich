@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#111c20"><title>Kinh Dịch · Tra quẻ và gieo quẻ</title><link rel="stylesheet" href="style.css"></head>
-<body><header><a class="brand" href="#studio"><span class="seal" aria-hidden="true">易</span> Kinh Dịch</a><nav><a href="#studio">Bàn quẻ</a><a href="#atlas">64 quẻ</a><a href="#maps">Hà Đồ · Lạc Thư</a></nav></header>
+<body><header><a class="brand" href="#studio"><span class="seal" aria-hidden="true">易</span> Kinh Dịch</a><nav><a href="#studio">Bàn quẻ</a><a href="#atlas">64 quẻ</a><a href="#maps">Hà Đồ · Lạc Thư</a><a href="#tam-tai">Tam Tài · Tam phân</a></nav></header>
 <main><section id="studio">
 <div class="hero"><div class="intro"><h1>Bàn quẻ<br><em>Kinh Dịch</em></h1>
 <p>Gieo ba đồng xu để lập quẻ, hoặc chọn một trong 64 quẻ Văn Vương để chiêm nghiệm.</p>
@@ -9,4 +9,75 @@
 <div class="board"><div><h2>Sáu hào</h2><div id="lines"></div><small>Bấm từng hào để đổi trạng thái. Đọc từ hào sơ ở dưới lên hào thượng ở trên.</small></div><article aria-live="polite"><div id="result"></div><p id="reading"></p></article></div><details><summary>Giải mã hai ký hiệu Base27</summary><p>Ký hiệu thứ nhất biểu diễn nội quái, ký hiệu thứ hai biểu diễn ngoại quái. Dùng ␠ cho dấu cách. Nhập chẳng hạn ␠a để xem quẻ Thái.</p><form id="decode"><label>Mã Base27 <input id="code" maxlength="2" size="4" required autocomplete="off" spellcheck="false"></label> <button>Đọc mã</button></form><span role="status" id="error"></span></details></section>
 <section id="atlas"><h2>Tra cứu 64 quẻ Văn Vương</h2><p>Chọn tên quẻ để xem cấu trúc, nhãn CVNSS4.0 và câu hỏi chiêm nghiệm.</p><div id="catalog"></div></section>
 <section id="maps"><h2>Hà Đồ và Lạc Thư</h2><div class="board"><div><h3>Hà Đồ · Năm cặp số</h3><table><thead><tr><th>Phương</th><th>Hành</th><th>Cặp số</th></tr></thead><tbody id="pairs"></tbody></table><p>Mỗi cặp gồm một số lẻ và một số chẵn. Có thể minh họa hai cực bằng tính chẵn lẻ của từng số.</p></div>
-<div><h3>Lạc Thư · 27 vị trí theo tầng</h3><label>Chiếu bộ ba <select id="half"><option value="0">Nội quái</option><option value="3">Ngoại quái</option></select></label><div id="square"></div><p id="position"></p><p>Nam ở trên. Hàng, cột và đường chéo đều có tổng 15. Trong mô hình của trang, hai trit đầu chọn hàng và cột, trit cuối chọn một trong ba tầng. Bấm vào ô để di chuyển trong cùng tầng.</p></div></div></section></main><footer>Kinh Dịch · <a href="https://github.com/xulytiengviet/KinhDich">Mã nguồn và quy ước</a></footer><script type="module" src="app.mjs"></script></body></html>
+<div><h3>Lạc Thư · 27 vị trí theo tầng</h3><label>Chiếu bộ ba <select id="half"><option value="0">Nội quái</option><option value="3">Ngoại quái</option></select></label><div id="square"></div><p id="position"></p><p>Nam ở trên. Hàng, cột và đường chéo đều có tổng 15. Trong mô hình của trang, hai trit đầu chọn hàng và cột, trit cuối chọn một trong ba tầng. Bấm vào ô để di chuyển trong cùng tầng.</p></div></div></section>
+<section id="tam-tai" aria-labelledby="tt-title">
+<style>
+#tam-tai{margin-top:50px;border-top:1px solid var(--edge);padding-top:28px}
+#tam-tai h3{margin-top:30px}#tam-tai h4{color:var(--gold);margin-bottom:6px}
+#tam-tai p{max-width:90ch}#tam-tai .tt-kicker{font-size:.8rem;letter-spacing:.12em;color:var(--gold)}
+#tam-tai .tt-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(205px,1fr));gap:12px;margin:18px 0}
+#tam-tai .tt-card{border:1px solid var(--edge);padding:18px;background:var(--panel);min-width:0}
+#tam-tai .tt-card strong{display:block;color:var(--gold);font-size:1.2rem}
+#tam-tai .tt-formula{font-family:var(--serif);font-size:1.15rem;border-left:2px solid var(--gold);padding:12px 15px;background:#192426;overflow-wrap:anywhere}
+#tam-tai .tt-matrix{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;max-width:330px;margin:12px auto}
+#tam-tai .tt-cell{text-align:center;border:1px solid var(--edge);padding:10px 3px;font-variant-numeric:tabular-nums}
+#tam-tai .tt-cell b{display:block;font-size:1.45rem;color:var(--gold)}
+#tam-tai .tt-table{overflow-x:auto}#tam-tai table{width:100%;min-width:520px}
+#tam-tai .tt-ref{padding-left:1.4em}#tam-tai .tt-ref li{margin:12px 0;overflow-wrap:anywhere}
+#tam-tai svg{width:100%;max-width:410px;display:block;margin:auto}
+#tam-tai .tt-status{color:var(--muted);font-size:.9rem}
+@media(max-width:700px){header{flex-wrap:wrap}header nav{flex-wrap:wrap}}
+</style>
+<p class="tt-kicker">CHUYÊN ĐỀ NGHIÊN CỨU · TAM TÀI / TRIT / TSO · 2026-12-09</p>
+<h2 id="tt-title">Dịch học Việt từ Tam Tài đến đại số tam phân</h2>
+<p><strong>Luận đề nghiên cứu:</strong> thử nghiệm giả thuyết rằng các truyền thống tri thức của cư dân Việt cổ có thể đã đóng góp vào những cấu trúc tiền kinh điển của Dịch học Đông Á, và xây dựng một cách diễn giải Dịch học Việt độc lập dựa trên Tam Tài. Chứng minh cấu trúc toán học không đồng nghĩa chứng minh quyền tác giả lịch sử. Không mặc định nguồn gốc độc quyền của bất kỳ dân tộc nào; không đồng nhất người Kinh hiện đại với mọi cộng đồng Việt cổ, Bách Việt hoặc Đông Sơn.</p>
+<div class="tt-grid"><div class="tt-card"><strong>−1 · Địa</strong>Đất, điều kiện vật chất; liên tưởng biểu tượng tới Địa ngục.</div><div class="tt-card"><strong>0 · Nhân</strong>Con người, điểm trung gian và tác nhân điều phối; Trần gian.</div><div class="tt-card"><strong>+1 · Thiên</strong>Trời, môi trường và quy luật; liên tưởng biểu tượng tới Thiên giới.</div></div>
+<p>Đây là quy ước mô hình hiện đại, không phải kết luận rằng Đất chính là Địa ngục, hay ba cõi là cấu trúc vật lý. Tam Tài (Thiên–Địa–Nhân) là khái niệm có mặt trong truyền thống chú giải Dịch Đông Á (Hon, n.d.). Tín ngưỡng thờ Mẫu Tam phủ của người Việt được UNESCO ghi danh năm 2016, nhưng ba phủ Trời, Nước, Rừng/Núi không đồng nhất với Thiên giới–Trần gian–Địa ngục và không xác lập niên đại tiền Chu (UNESCO, 2016).</p>
+<h3>01 · Không gian trạng thái: vượt khỏi cách đọc thuần nhị phân</h3>
+<p>Chu Dịch dùng hai loại hào, cho 2³ = 8 quẻ đơn và 2⁶ = 64 quẻ kép. Chuỗi kinh điển là Thái cực → Lưỡng nghi → Tứ tượng → Bát quái (không phải Tứ trụ). Mô hình đề xuất không xóa bỏ hệ 64 quẻ: bổ sung một trạng thái trung hòa để mô tả cân bằng, chưa quyết định hoặc trạng thái điều phối.</p>
+<div class="tt-formula">T = {−1, 0, +1}; &nbsp; |Tⁿ| = 3ⁿ; &nbsp; T³ = 27 trạng thái; &nbsp; T⁶ = 729 trạng thái.</div>
+<p>Nhúng {−1,+1}³ vào T³ giữ nguyên tám đỉnh nhị phân của khối lập phương; 19 trạng thái còn lại gồm 12 điểm có một trit 0, 6 điểm có hai trit 0 và một tâm. Với sáu hào, giữ 64 trạng thái truyền thống và thêm 665 trạng thái mô hình. Không gọi các trạng thái mở rộng là quẻ cổ đã được phát hiện. Tam Tài là ba vai trò; trit là ba giá trị; việc gán chúng cho nhau là lựa chọn thiết kế. Thái Huyền kinh của Dương Hùng cũng có ba loại vạch và 3⁴ = 81 tổ hợp (Yang, 1993), nên tam phân không phải dấu hiệu độc quyền của một cộng đồng.</p>
+<h3>02 · Hà Đồ – Lạc Thư: định lý cân bằng</h3>
+<p>Hà Đồ có năm cặp (1,6), (2,7), (3,8), (4,9), (5,10), mỗi cặp chênh 5 và trái tính chẵn lẻ. Viên Như (2019) đề xuất biến đổi các trục Hà Đồ thành Lạc Thư và liên hệ trống Ngọc Lũ. Đây là luận giải cá nhân cần đối chứng, không phải xác nhận độc lập về nguồn gốc.</p>
+<div class="tt-formula">L = [[4,9,2],[3,5,7],[8,1,6]]; &nbsp; L₀ = L − 5J; &nbsp; J là ma trận toàn số 1.</div>
+<p>Mỗi hàng, cột, đường chéo của L có tổng 15; sau khi trừ 5 ở mỗi ô, tổng bằng 0. Các số −4…4 tương ứng duy nhất với cặp trit (a,b) theo n = 3a + b: nếu 3(a−a′) = b′−b, vế phải nằm trong [−2,2], chỉ có thể bằng 0; do đó a=a′ và b=b′.</p>
+<div class="tt-matrix" aria-label="Lạc Thư với biểu diễn hai trit"><div class="tt-cell"><b>4</b>n=-1<br>(0, -1)</div><div class="tt-cell"><b>9</b>n=4<br>(1, 1)</div><div class="tt-cell"><b>2</b>n=-3<br>(-1, 0)</div><div class="tt-cell"><b>3</b>n=-2<br>(-1, 1)</div><div class="tt-cell"><b>5</b>n=0<br>(0, 0)</div><div class="tt-cell"><b>7</b>n=2<br>(1, -1)</div><div class="tt-cell"><b>8</b>n=3<br>(1, 0)</div><div class="tt-cell"><b>1</b>n=-4<br>(-1, -1)</div><div class="tt-cell"><b>6</b>n=1<br>(0, 1)</div></div>
+<p>Chọn x tăng sang phải, y tăng lên trên; cả hai thuộc T. Lấy đại diện cân bằng modulo 3, đặt:</p>
+<div class="tt-formula">a = bal(x+y), b = bal(−x+y); &nbsp; L(x,y)=5+3a+b.<br>M = [[1,1],[−1,1]] ∈ GL(2,F₃); &nbsp; det M = 2 ≠ 0.<br>M² = [[0,−1],[1,0]], M⁴ = −I, M⁸ = I (mod 3).</div>
+<p>Phép M cố định tâm và hoán vị tám điểm ngoài thành một chu trình bậc 8. M là phép biến đổi trên tọa độ Lạc Thư; không tự nhận là công thức lịch sử chuyển Hà Đồ thành Lạc Thư. Hai trit có 9 tổ hợp; thêm trit thứ ba tạo 27 trạng thái Base27, n = 9a+3b+c ∈ [−13,13]. Đây là số học, không xác lập niên đại hay dân tộc phát minh.</p>
+<div class="tt-grid"><div class="tt-card"><h4>Chu trình tám trạng thái</h4><svg id="tt-orbit" viewBox="0 0 260 240" role="img" aria-label="Tám trạng thái ngoài và tâm bất biến"></svg><button type="button" id="tt-next">Bước kế tiếp</button> <output id="tt-step" aria-live="polite"></output></div><div class="tt-card"><h4>Xoắn ốc đa tầng</h4><svg id="tt-spiral" viewBox="0 0 260 240" role="img" aria-label="Xoắn ốc logarit"></svg><label>Tỷ lệ mỗi vòng <select id="tt-q"><option value="2">2 · nhị phân</option><option value="3" selected>3 · tam phân</option></select></label><p id="tt-radius"></p></div></div>
+<h3>03 · TSO: cấu trúc bất biến và động lực xoắn ốc</h3>
+<div class="tt-formula">r(θ)=r₀q^(θ/2π); &nbsp; r(θ+2π)=q r(θ), q&gt;1.<br>Ȯₖ=εₖFₖ(Oₖ,Sₖ); &nbsp; Ṡₖ=Gₖ(Oₖ,Sₖ); &nbsp; 0&lt;εₖ≪1.<br>Xₙ₊₁=F(Xₙ,eₙ); &nbsp; Z₁₀₈ ≅ Z₄ × Z₂₇.</div>
+<p>Trong mô hình, Orbit là biến nền chậm, Spin là biến nhanh; sự kiện kích hoạt cập nhật, mỗi vòng xoắn biểu diễn thay đổi quy mô. Đây là thuật ngữ mô phỏng chứ không phải định nghĩa vật lý spin, không gian hoặc thời gian. Mã CRT108 có thể dùng E(p,u)=(81p+28u) mod 108, với p∈Z₄, u∈Z₂₇; ánh xạ phức Ψ=r₀qᵏ exp(2πiE/108). Các mã ngôn ngữ CVNSS4.0 vẫn cần bộ kiểm tra hợp lệ độc lập.</p>
+<p>Giả thuyết vật lý về thời gian gián đoạn, khe lượng tử theo bội vận tốc hoặc sinh năng lượng từ Spin–Orbit chưa được chứng minh. Đường xoắn và ngưỡng qᵏ không tự tạo mức năng lượng lượng tử. Không dùng mô hình để khuyến nghị chế tạo thiết bị năng lượng miễn phí hay thay đổi cách lái xe.</p>
+<h3>04 · Nguồn gốc Dịch học Việt: giả thuyết cạnh tranh và kiểm chứng</h3>
+<div class="tt-table"><table><thead><tr><th>Giả thuyết</th><th>Dữ liệu cần có</th><th>Hiện trạng</th></tr></thead><tbody><tr><td>H1 · Việt cổ đóng góp vào tiền Dịch</td><td>Hiện vật định niên đại, ký hiệu đặc thù lặp lại, chứng cứ truyền bá từ nam lên bắc</td><td>Giả thuyết chưa xác lập</td></tr><tr><td>H2 · Chu Dịch hình thành trong truyền thống nhà Chu; Việt Nam tiếp nhận và phát triển</td><td>Bản thảo, văn tự đồng đại, văn bản truyền thừa</td><td>Có chứng cứ văn bản khảo cổ (Shaughnessy, 2014)</td></tr><tr><td>H3 · Giao lưu đa trung tâm hoặc hội tụ độc lập</td><td>Đối chiếu khảo cổ khu vực, đặc trưng ký hiệu, tuyến và niên đại giao lưu</td><td>Hướng nghiên cứu mở</td></tr></tbody></table></div>
+<p>Trống Ngọc Lũ là bảo vật Đông Sơn, có hình mặt trời 14 tia và 16 vành hoa văn (Vietnam National Museum of History, 2023). Điều này chứng minh nghệ thuật và tri thức hình học bản địa phong phú, không tự chứng minh mã quẻ hoặc ma phương. Dịch học Việt Nam có truyền thống nghiên cứu riêng, tiêu biểu Chu Dịch Cứu Nguyên (1916) của Lê Văn Ngữ (Ng, 2003). Để kiểm tra H1: lập bộ ảnh trống đồng có xuất xứ, công bố quy tắc giải mã trước khi xem mẫu, dùng nhóm đối chứng ngoài Đông Sơn, cho hai nhóm mã hóa độc lập, kiểm tra dự đoán trên hiện vật chưa dùng, xác định niên đại và hướng truyền bá. Nếu chỉ thấy đối xứng phổ biến hoặc quy tắc không tái lập thì phải hạ mức tin cậy của H1. Không suy nguồn gốc dân tộc từ cách chơi chữ Kinh Dịch/người Kinh; chữ Kinh 經 chỉ kinh điển, cần chứng cứ ngữ nguyên độc lập.</p>
+<h3>05 · Tài liệu tham khảo (APA 7)</h3>
+<ol class="tt-ref">
+<li>Hon, T.-K. (n.d.). <a href="https://plato.stanford.edu/entries/chinese-change/">Chinese philosophy of change (Yijing).</a> In <i>The Stanford encyclopedia of philosophy.</i></li>
+<li>Ng, W. M. (2003). <a href="https://research.cuhk.edu.hk/en/publications/yijing-scholarship-in-late-nguyen-vietnam-a-study-of-le-van-ngus--2/">Yijing scholarship in late-Nguyen Vietnam: A study of Le Van Ngu’s Chu Dich Cuu Nguyen (An investigation of the origins of the Yijing, 1916).</a> <i>Review of Vietnamese Studies.</i> (Liên kết hồ sơ thư mục; chi tiết tập/số khác nhau giữa các bản ghi.)</li>
+<li>Shaughnessy, E. L. (2014). <i>Unearthing the changes: Recently discovered manuscripts of the Yi Jing (I Ching) and related texts.</i> Columbia University Press. <a href="https://doi.org/10.7312/shau16184">https://doi.org/10.7312/shau16184</a></li>
+<li>UNESCO. (2016). <a href="https://ich.unesco.org/en/RL/practices-related-to-the-viet-beliefs-in-the-mother-goddesses-of-three-realms-01064"><i>Practices related to the Viet beliefs in the Mother Goddesses of Three Realms.</i></a></li>
+<li>Vietnam National Museum of History. (2023, January 3). <a href="https://baotanglichsuquocgia.vn/en/Articles/1004/73640/national-treasures-the-ngoc-lu-drum.html"><i>National treasures: The Ngọc Lũ drum.</i></a></li>
+<li>Viên Như. (2019, February 13). <a href="https://nghiencuulichsu.com/2019/02/13/cong-thuc-tinh-ha-do-thanh-lac-thu/"><i>Công thức tính Hà Đồ thành Lạc Thư.</i></a> Nghiên cứu Lịch sử. (Bài luận giả thuyết, không phải bằng chứng khảo cổ độc lập.)</li>
+<li>Yang, X. (1993). <i>The canon of supreme mystery: A translation with commentary of the T’ai hsüan ching</i> (M. Nylan, Trans.). State University of New York Press. <a href="https://www.si.edu/object/siris_sil_884610">Hồ sơ Smithsonian.</a></li>
+</ol>
+<p class="tt-status" id="tt-tests" role="status">Đang kiểm tra đại số trên trình duyệt.</p>
+</section>
+<script type="module">
+const bal=n=>((n+1)%3+3)%3-1, M=([x,y])=>[bal(x+y),bal(-x+y)];
+const S=[1,0,-1].map(y=>[-1,0,1].map(x=>{const [a,b]=M([x,y]);return 5+3*a+b}));
+const O=[];let v=[1,0];for(let i=0;i<8;i++){O.push(v);v=M(v)}
+const lines=[...S,...[0,1,2].map(j=>S.map(r=>r[j])),[0,1,2].map(i=>S[i][i]),[0,1,2].map(i=>S[i][2-i])];
+const codes=new Set();for(let a=-1;a<=1;a++)for(let b=-1;b<=1;b++)for(let c=-1;c<=1;c++)codes.add(9*a+3*b+c);
+const crt=new Set();for(let p=0;p<4;p++)for(let u=0;u<27;u++)crt.add((81*p+28*u)%108);
+const ok=[JSON.stringify(S)==='[[4,9,2],[3,5,7],[8,1,6]]',lines.every(r=>r.reduce((a,b)=>a+b,0)===15),new Set(O.map(p=>p.join(','))).size===8&&v.join(',')==='1,0',codes.size===27,crt.size===108];
+document.getElementById('tt-tests').textContent='Kiểm tra đại số: '+ok.filter(Boolean).length+'/'+ok.length+' đạt (ma phương, tổng 15, chu trình 8, Base27, CRT108). Không phải kiểm chứng lịch sử.';
+const coords=([x,y])=>[130+x*83,120-y*83];let step=0;
+function drawOrbit(){const svg=document.getElementById('tt-orbit');svg.innerHTML='<rect x="47" y="37" width="166" height="166" fill="none" stroke="#535041"/><path d="M130 20V220 M30 120H230" stroke="#535041"/><circle cx="130" cy="120" r="12" fill="#535041"/><text x="130" y="124" text-anchor="middle" fill="#f3e6cf" font-size="11">0</text>'+O.map((p,i)=>{const [x,y]=coords(p),[nx,ny]=coords(O[(i+1)%8]);return '<line x1="'+x+'" y1="'+y+'" x2="'+nx+'" y2="'+ny+'" stroke="#dfbd7f" opacity="'+(i===step?1:.23)+'"/>'}).join('')+O.map((p,i)=>{const [x,y]=coords(p);return '<circle cx="'+x+'" cy="'+y+'" r="14" fill="'+(i===step?'#983d30':'#192426')+'" stroke="#dfbd7f"/><text x="'+x+'" y="'+(y+4)+'" fill="#f3e6cf" text-anchor="middle" font-size="11">'+i+'</text>'}).join('');document.getElementById('tt-step').textContent='Bước '+step+' · ('+O[step].join(', ')+')'}
+document.getElementById('tt-next').addEventListener('click',()=>{step=(step+1)%8;drawOrbit()});drawOrbit();
+function drawSpiral(){const q=Number(document.getElementById('tt-q').value);let d='';for(let i=0;i<=480;i++){const t=i/480*6*Math.PI,r=100*Math.pow(q,t/(2*Math.PI)-3);d+=(i?' L':'M')+(130+r*Math.cos(t)).toFixed(2)+' '+(120-r*Math.sin(t)).toFixed(2)}document.getElementById('tt-spiral').innerHTML=[0,1,2,3].map(k=>'<circle cx="130" cy="120" r="'+100*Math.pow(q,k-3)+'" fill="none" stroke="#535041" stroke-dasharray="3 4"/>').join('')+'<path d="'+d+'" fill="none" stroke="#dfbd7f" stroke-width="2"/><circle cx="130" cy="120" r="3" fill="#dfbd7f"/>';document.getElementById('tt-radius').textContent='Sau ba vòng: '+q**3+' lần bán kính ban đầu.'}
+document.getElementById('tt-q').addEventListener('change',drawSpiral);drawSpiral();
+</script>
+</main><footer>Kinh Dịch · <a href="https://github.com/xulytiengviet/KinhDich">Mã nguồn và quy ước</a></footer><script type="module" src="app.mjs"></script></body></html>
