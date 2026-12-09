@@ -82,3 +82,63 @@ footer { border-top:1px solid var(--edge); color:var(--muted); padding:24px 0; m
   nav { gap:10px; font-size:.8rem }
 }
 @media(max-width:375px) { header { flex-wrap:wrap } .compass { width:73px } }
+
+/* Văn hiến Việt · bronze / vermilion / lacquer design system. */
+:root{--ink:#181b18;--panel:#242720;--gold:#e6c98b;--paper:#f6ead5;--muted:#c6c1b0;--edge:#766447;--serif:"Noto Serif","Times New Roman",Georgia,serif;--red:#a84b35;font-size:16px;scroll-behavior:smooth}
+body{background:radial-gradient(ellipse at top right,#55412533,transparent 45rem),repeating-linear-gradient(110deg,#ffffff02 0 1px,transparent 1px 5px),var(--ink);overflow-wrap:break-word}
+header,main,footer{width:min(1200px,calc(100% - 48px))}
+header{position:relative;flex-wrap:wrap;gap:12px;padding:24px 0 19px}
+header:after,footer:before{content:"";height:8px;display:block;position:absolute;left:0;right:0;background:repeating-linear-gradient(45deg,transparent 0 5px,#9c7f4e 5px 6px,transparent 6px 11px),repeating-linear-gradient(-45deg,transparent 0 5px,#9c7f4e 5px 6px,transparent 6px 11px);opacity:.55}
+header:after{bottom:-5px}footer:before{top:0}
+.brand{font-weight:700;letter-spacing:.02em}.brand small{display:block;font:600 .68rem/1.5 system-ui,sans-serif;letter-spacing:.13em;color:var(--muted)}
+.seal{width:46px;height:46px;font-size:28px;background:#923c29;box-shadow:inset 0 0 0 3px #923c29,inset 0 0 0 4px #e0b579}
+nav{flex-wrap:wrap;gap:4px 14px}nav a{padding:11px 5px;min-height:44px;display:flex;align-items:center}nav a:hover{color:#fff3d7}
+.skip-link{position:absolute;left:12px;top:0;transform:translateY(-120%);z-index:10;background:var(--paper);color:var(--ink);padding:10px}.skip-link:focus{transform:none}
+.hero{margin:30px 0 22px;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);min-height:410px;padding:clamp(24px,5vw,66px);background:linear-gradient(105deg,#1e211bed 12%,#22251ed9 56%,#433a25c9),url("assets/son-thuy.webp") center/cover;box-shadow:0 16px 40px #0002;border:1px solid #9c7d4a}
+.hero:after{inset:9px;border:1px solid #c5a36a66;box-shadow:inset 0 0 0 4px #2a241855}
+.hero h1{font-size:clamp(2.9rem,5.6vw,5.1rem);line-height:1.09;letter-spacing:-.04em;padding:0}
+.hero .intro p{max-width:48ch;color:#e0d4bd}
+.hero .eyebrow{font:650 .75rem/1.5 system-ui,sans-serif;text-transform:uppercase;letter-spacing:.17em;color:var(--gold);margin:0 0 14px}
+.hero .research-link{display:inline-flex;align-items:center;min-height:44px;margin-top:10px}
+.drum-figure{position:relative;margin:0;min-width:0;align-self:center;text-align:center;color:var(--gold)}
+.drum-figure svg{width:100%;max-width:380px;display:block;margin:auto;filter:drop-shadow(0 12px 20px #0005)}
+.drum-figure figcaption{font-size:.72rem;line-height:1.5;color:#e1d0b0;margin:8px auto 0;max-width:30ch}
+.board>div,.board>article,details,#tam-tai .tt-card{background:linear-gradient(140deg,#2e3026,var(--panel) 80%);border-color:var(--edge);box-shadow:0 6px 18px #0001}
+h2{line-height:1.25}h3{line-height:1.4}
+#atlas,#maps,#tam-tai{scroll-margin-top:20px}
+#atlas>h2,#maps>h2,#tam-tai>h2{position:relative;padding-left:22px}
+#atlas>h2:before,#maps>h2:before,#tam-tai>h2:before{content:"";position:absolute;left:2px;top:.42em;width:9px;height:9px;transform:rotate(45deg);border:1px solid var(--gold);box-shadow:0 0 0 3px #ad8e5830}
+button,select,input{min-height:44px;max-width:100%;background:#292e25;border:1px solid #8b7752;color:var(--paper);border-radius:4px}
+#toss{background:#943c2c;border-color:#cc9671}
+#catalog{grid-template-columns:repeat(auto-fit,minmax(min(100%,146px),1fr));gap:9px}
+#catalog button{min-height:48px;padding:10px 12px;background:#282a22;border-left:2px solid #a48b56}
+#catalog button:hover{background:#3e3828}
+#square{grid-template-columns:repeat(3,minmax(44px,60px))}
+#square button{min-height:52px}
+.line{min-height:48px;gap:16px}.bar{flex-shrink:0}
+#tam-tai .tt-grid{grid-template-columns:repeat(auto-fit,minmax(min(100%,245px),1fr))}
+#tam-tai .tt-formula{background:#23271f;border-color:var(--gold);line-height:1.8}
+#tam-tai .tt-card strong{font-family:var(--serif)}
+#tam-tai .tt-matrix{max-width:360px}
+#tam-tai .tt-cell{background:#292c23}
+#tam-tai .tt-ref li{padding-bottom:7px;border-bottom:1px solid #8b775244}
+#vttc-lab{border:1px solid var(--edge);background:#22261e;padding:clamp(16px,3vw,32px);margin:24px 0}
+#vttc-lab .lab-layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:24px;align-items:start}
+#vttc-lab .lab-select{display:flex;gap:8px;flex-wrap:wrap}
+#vttc-lab .lab-select label{flex:1;min-width:85px}
+#vttc-lab .lab-select select{display:block;width:100%;margin-top:6px}
+#vttc-lab .lab-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;max-width:410px}
+#vttc-lab .lab-grid button{min-height:64px;padding:8px 4px;line-height:1.35}
+#vttc-lab .lab-grid button[aria-pressed=true]{background:#934331;border-color:#f4d4a0;color:#fff3df}
+#vttc-lab .lab-grid small{display:block;color:inherit;font-size:.75rem}
+#vttc-lab output{display:block;padding:10px 0;min-height:70px;line-height:1.7}
+#vttc-lab .lab-actions{display:flex;gap:8px;flex-wrap:wrap}
+#vttc-lab .lab-actions button{flex:1}
+#vttc-lab .checks{padding-left:1.25rem;font-size:.9rem}
+#vttc-lab .checks li{margin:5px 0}
+footer{position:relative;padding:32px 0}
+@media(max-width:850px){header,main,footer{width:calc(100% - 32px)}.hero{min-height:0;gap:22px}.hero h1{font-size:clamp(2.4rem,6vw,4rem)}.board{grid-template-columns:1fr 1fr}}
+@media(max-width:700px){header,main,footer{width:calc(100% - 24px)}header{padding-top:16px}.brand{font-size:1.4rem}.seal{width:40px;height:40px}nav{width:100%;gap:0 12px;font-size:.88rem}.hero{grid-template-columns:1fr;padding:28px 20px;gap:20px}.hero .intro p{max-width:100%}.drum-figure svg{max-width:240px}.drum-figure figcaption{font-size:.75rem}.board,#vttc-lab .lab-layout{grid-template-columns:1fr}.board>div,.board>article{padding:18px}#tam-tai .tt-grid{grid-template-columns:1fr}#catalog{grid-template-columns:repeat(2,minmax(0,1fr))}#maps table{width:100%}th,td{padding-right:8px}.toolbar{align-items:stretch}.toolbar label{display:flex;flex-direction:column;flex:1;min-width:100px}.toolbar select{width:100%}}
+@media(max-width:360px){header,main,footer{width:calc(100% - 16px)}.hero{padding:24px 15px}#catalog{grid-template-columns:1fr}#vttc-lab .lab-select label{min-width:75px}}
+@media(prefers-reduced-motion:reduce){:root{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
+@media print{body{background:#fff;color:#111}header,footer,.hero,#vttc-lab button,.skip-link{display:none!important}main{width:100%}#tam-tai,#tam-tai .tt-card,#tam-tai .tt-formula,#vttc-lab{background:white;color:#111;box-shadow:none}a{color:#111}h2,h3,h4,#tam-tai .tt-kicker,#tam-tai .tt-card strong{color:#111!important}}
