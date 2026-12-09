@@ -58,3 +58,9 @@ assert.ok(faithHtml.includes('越易玄解'));
 assert.ok(faithHtml.includes('faith.mjs?v=1'));
 const faithJs=readFileSync(new URL('faith.mjs',import.meta.url),'utf8');assert.equal(faithJs,faithJs.normalize('NFC'));assert.ok(!faithJs.includes(String.fromCodePoint(0xfffd)));
 console.log('OK · devotional site · 12 chapters · 9 required sections · NFC');
+
+assert.ok(faithHtml.includes('id="mach-viet"')&&faithHtml.includes('id="hoc-thuat"'));
+assert.ok(faithHtml.includes('assets/nhat-the-huyen-quang.webp'));
+const art=readFileSync(new URL('assets/nhat-the-huyen-quang.webp',import.meta.url));assert.equal(art.toString('ascii',0,4),'RIFF');assert.equal(art.toString('ascii',8,12),'WEBP');
+assert.ok(!faithHtml.includes('Không phải kiểm chứng lịch sử.'));
+console.log('OK · Mạch Việt · WebP asset · editorial review');
