@@ -180,3 +180,15 @@ footer{position:relative;padding:32px 0}
 @media(max-width:850px){.ch-layout{grid-template-columns:1fr}.ch-table{max-width:660px;margin:auto}}
 @media(max-width:480px){.ch-panel{padding:10px}.ch-table{min-width:396px}.ch-table button{min-height:44px}.ch-controls{gap:6px}.ch-facts div{padding:8px}}
 @media print{#cuu-huyen,.ch-panel,.ch-formula{color:#111;background:#fff;box-shadow:none}.ch-table td,.ch-table button{background:#fff!important;color:#111!important}.ch-table-wrap{overflow:visible}.ch-controls,.ch-actions{display:none}}
+
+/* Vietnamese typography — Google Noto, Unicode NFC, fallback-safe. */
+:root{--sans:"Noto Sans","Segoe UI",Arial,sans-serif;--serif:"Noto Serif","Times New Roman",Georgia,serif;font-family:var(--sans);line-height:1.7;font-synthesis:none;font-kerning:normal;-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body,button,input,select,textarea,output{font-family:var(--sans);letter-spacing:normal;word-break:normal;line-break:auto}
+h1,h2,h3,h4,.brand,#result p:first-of-type,#tam-tai .tt-formula,#tam-tai .tt-card strong{font-family:var(--serif);font-kerning:normal;letter-spacing:normal}
+.hero h1{letter-spacing:normal;line-height:1.27;overflow-wrap:normal;word-break:normal}
+h2,h3,h4{line-height:1.45}.brand{line-height:1.4;min-width:0}.brand>span:last-child{min-width:0}.brand small,.hero .eyebrow{font-family:var(--sans);letter-spacing:.045em;line-height:1.65}
+#cuu-huyen>.eyebrow,#tam-tai .tt-kicker{letter-spacing:.045em!important;line-height:1.65}
+.seal{font-family:"Noto Serif CJK SC","Songti SC","SimSun",serif;flex-shrink:0}
+button,input,select,textarea{line-height:1.55}.ch-table button{line-height:1.4}.ch-table{font-variant-numeric:tabular-nums}
+p,li,td,th,label,summary,figcaption{word-break:normal;overflow-wrap:break-word;hyphens:none}
+@media(max-width:700px){.hero h1{font-size:clamp(2.25rem,8vw,3.8rem);line-height:1.28}.brand{font-size:clamp(1.12rem,4.8vw,1.4rem)}.brand small{font-size:.63rem}}

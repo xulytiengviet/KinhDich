@@ -70,7 +70,7 @@ el('pick').onchange=e=>selectHex(hexagrams[e.target.value-1])
 el('half').onchange=drawSquare
 el('decode').onsubmit=e=>{
   e.preventDefault()
-  const chars=Array.from(el('code').value.replaceAll('␠',' '))
+  const chars=Array.from(el('code').value.normalize('NFC').replaceAll('␠',' '))
   if(chars.length!==2 || chars.some(c=>!alphabet.includes(c))){
     el('error').textContent='Nhập đúng hai ký hiệu a–z, dấu cách hoặc ␠.'
     return

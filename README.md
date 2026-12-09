@@ -46,3 +46,7 @@ Giao diện chính: [Ma trận Cửu Huyền](https://xulytiengviet.github.io/Ki
 - `cuuhuyen.mjs` chứa bộ mã hóa/giải mã, ma trận, thông tin cung và 7 nhóm kiểm thử; `node test.mjs` chạy đồng thời các kiểm thử cũ và mới.
 - Các tên phương/quái mượn phối vị Hậu thiên để đối chiếu. Trung cung bổ sung là quy ước của dự án. Mã CH không phải số quẻ Văn Vương hoặc số thứ tự Thái Huyền kinh.
 - Tham khảo: Viên Như (2019, October 28). [Nguồn gốc Dịch học: Trung hay Việt](https://nghiencuulichsu.com/2019/10/28/nguon-goc-dich-hoc-trung-hay-viet/). Nghiên cứu Lịch sử. Đây là giả thuyết diễn giải, không phải bằng chứng độc lập về nguồn gốc. Đối chứng lịch sử: [Yang Xiong, Internet Encyclopedia of Philosophy](https://iep.utm.edu/yangxion/) và Yang (1993), *The Canon of Supreme Mystery* (M. Nylan, Trans.), SUNY Press; Thái Huyền kinh có 81 hình bốn vạch tam phân.
+
+## Kiểu chữ và Unicode
+
+Giao diện sử dụng Google Noto Sans cho nội dung và điều khiển, Noto Serif cho tiêu đề, với font dự phòng hệ thống. HTML UTF-8, lang=vi; nguồn văn bản được chuẩn hóa NFC, không xóa dấu. Mã Base27 vẫn kiểm tra đúng bảng chữ ASCII sau chuẩn hóa. CI kiểm tra NFC và tương đương NFC/NFD cho tiếng Việt. Google Fonts dùng CDN; nếu không có mạng, dùng font hệ thống, do đó hình thức có thể khác. Không dùng giãn chữ âm cho tiêu đề.

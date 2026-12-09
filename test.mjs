@@ -39,3 +39,14 @@ console.log('OK · VTTC algebra · 7 verification groups')
 import {selfTest as verifyCuuHuyen} from './cuuhuyen.mjs'
 for(const t of verifyCuuHuyen()) assert.ok(t.pass,t.name)
 console.log('OK · Cửu Huyền · 81 quẻ · 20 đường tổng 369 · 7 nhóm kiểm chứng')
+
+// Unicode source regression and canonical-equivalence tests. No stripping of accents.
+import {readFileSync} from 'node:fs'
+for(const name of ['index.html','style.css','app.mjs','catalog.mjs','labels.mjs','model.mjs','vttc.mjs','cuuhuyen.mjs','README.md']) {
+ const source=readFileSync(new URL(name,import.meta.url),'utf8')
+ assert.equal(source,source.normalize('NFC'),name+' must be Unicode NFC')
+ assert.ok(!source.includes('\\uFFFD'.replace('\\uFFFD',String.fromCodePoint(0xfffd))),name+' contains replacement character')
+}
+for(const word of ['Việt','Dịch','Huyền','Giải','Cửu','Đồ','Lạc','Thư','Nguyễn','Trường','ắ','ặ','ễ','ợ','Đ','đ']) assert.equal(word.normalize('NFD').normalize('NFC'),word)
+assert.ok(readFileSync(new URL('index.html',import.meta.url),'utf8').includes('fonts.googleapis.com/css2?family=Noto+Sans'))
+console.log('OK · UTF-8 / NFC · Google Noto · Vietnamese canonical equivalence')
