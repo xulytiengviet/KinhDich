@@ -54,3 +54,7 @@ Giao diện sử dụng Google Noto Sans cho nội dung và điều khiển, Not
 ## Việt Dịch Huyền Giải — 越易玄解 · Không gian tín ngưỡng cá nhân
 
 Trang chủ có tôn chỉ, huyền sử 12 thiên, huyền kệ, chín tầng tu dưỡng, Tam Sinh mỗi ngày và Cửu Huyền 81 quẻ để chiêm nghiệm. Huyền văn là sáng tác hiện đại, không phải tư liệu cổ, không tự nhận là tôn giáo được công nhận. Việc thực hành tự nguyện; tôn trọng các truyền thống khác; không thu thập dữ liệu tín ngưỡng hoặc dự báo số phận. Lõi đại số VTTC và Cửu Huyền vẫn được bảo toàn, tách biệt với huyền văn. `faith.mjs` chỉ cung cấp điều khiển đọc và câu hỏi tự suy ngẫm tại trình duyệt.
+
+## Mạch Việt — DNA văn hiến
+
+Bản biên tập mới đặt dòng mạch huyền sử, Đông Sơn, Hà Lạc, Tam giáo, Dịch học Việt và đại số tam phân trong một chuyên đề thống nhất. DNA văn hiến là ẩn dụ tiếp nối văn hóa, không phải khẳng định di truyền hay nguồn gốc toán học cổ. Quy ước biên soạn đặt tại #hoc-thuat. Ảnh người dùng cung cấp được tối ưu WebP 320 × 320 làm ảnh mở đầu, biểu tượng Đông Sơn giữ trong chuyên đề Mạch Việt. Các kiểm thử lõi và UTF-8 NFC vẫn được duy trì.
