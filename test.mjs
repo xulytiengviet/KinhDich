@@ -35,3 +35,7 @@ console.log('OK · 64 quẻ · 729 mã · 4096 phép biến · Hà Đồ/Lạc T
 import {selfTest as verifyVTTC} from './vttc.mjs'
 for(const test of verifyVTTC()) assert.ok(test.pass,test.name)
 console.log('OK · VTTC algebra · 7 verification groups')
+
+import {selfTest as verifyCuuHuyen} from './cuuhuyen.mjs'
+for(const t of verifyCuuHuyen()) assert.ok(t.pass,t.name)
+console.log('OK · Cửu Huyền · 81 quẻ · 20 đường tổng 369 · 7 nhóm kiểm chứng')
