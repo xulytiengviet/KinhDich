@@ -192,3 +192,38 @@ h2,h3,h4{line-height:1.45}.brand{line-height:1.4;min-width:0}.brand>span:last-ch
 button,input,select,textarea{line-height:1.55}.ch-table button{line-height:1.4}.ch-table{font-variant-numeric:tabular-nums}
 p,li,td,th,label,summary,figcaption{word-break:normal;overflow-wrap:break-word;hyphens:none}
 @media(max-width:700px){.hero h1{font-size:clamp(2.25rem,8vw,3.8rem);line-height:1.28}.brand{font-size:clamp(1.12rem,4.8vw,1.4rem)}.brand small{font-size:.63rem}}
+
+/* Việt Dịch Huyền Giải: devotional reading, bronze and vermilion. */
+.faith-hero-han,.faith-han{font-family:"Noto Serif CJK TC","Songti TC","PMingLiU",serif;letter-spacing:.13em;color:var(--gold);line-height:1.5}
+.hero .faith-hero-han{font-size:clamp(1.4rem,3.2vw,2.2rem);margin:10px 0}
+.faith-hero-actions{display:flex;flex-wrap:wrap;gap:10px;margin:18px 0}
+.faith-primary,.faith-secondary{display:inline-flex;min-height:46px;align-items:center;justify-content:center;padding:10px 18px;border:1px solid #c5a36a;border-radius:3px;text-decoration:none;font-weight:600}
+.faith-primary{background:#943c2c;color:#fff5df}.faith-secondary{background:#242820;color:var(--gold)}
+.faith-section{margin:48px 0;padding:clamp(16px,3vw,34px);border:1px solid var(--edge);background:linear-gradient(140deg,#2b2c22,var(--panel) 80%);scroll-margin-top:18px;position:relative}
+.faith-section:before{content:"";position:absolute;inset:5px;border:1px solid #a68a5338;pointer-events:none}
+.faith-kicker{font-size:.78rem;color:var(--gold);letter-spacing:.045em;margin:0 0 10px;line-height:1.6}
+.faith-lead{font-family:var(--serif);font-size:clamp(1.15rem,2vw,1.5rem);line-height:1.75;color:var(--gold);max-width:64ch}
+.faith-note{font-size:.9rem;line-height:1.7;color:var(--muted);max-width:86ch}
+.faith-principles,.faith-levels{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:22px 0}
+.faith-principles article,.faith-levels article{border:1px solid var(--edge);background:#22261e;padding:16px;min-width:0}
+.faith-principles h3,.faith-levels h3{margin:5px 0 8px;font-size:1.1rem}.faith-principles p,.faith-levels p{margin:0;color:var(--muted)}
+.faith-number,.faith-levels article>span{color:var(--gold);font-family:var(--serif);font-size:1.2rem}
+.faith-verse{font-family:var(--serif);font-size:clamp(1.05rem,2.2vw,1.4rem);line-height:1.95;border-left:2px solid var(--gold);margin:24px 0;padding:16px 20px;color:var(--paper);background:#20241d}
+.faith-toc{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin:20px 0}
+.faith-toc a{display:flex;align-items:center;gap:10px;min-height:44px;text-decoration:none;padding:8px;border-bottom:1px solid #75634480}
+.faith-toc a span{min-width:2.5rem;color:var(--gold);font-family:var(--serif);font-weight:600}
+.faith-reading-tools{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}
+.faith-reading-tools button[aria-pressed=true]{background:#943c2c;color:#fff5df}
+.faith-chapter{padding:0;margin:12px 0;scroll-margin-top:16px;box-shadow:none}
+.faith-chapter summary{display:flex;gap:12px;align-items:center;padding:14px;min-height:50px;font-family:var(--serif);font-size:1.1rem;cursor:pointer}
+.faith-chapter summary::after{content:"+";margin-left:auto;color:var(--gold)}.faith-chapter[open] summary::after{content:"−"}
+.faith-chapter-n{color:var(--gold);font-size:.95rem;min-width:2.25rem}
+.faith-prose{max-width:76ch;margin:auto;padding:0 clamp(14px,3vw,26px) 16px;font-family:var(--serif);font-size:1.06rem;line-height:1.95;color:var(--paper)}
+.faith-prose p{margin:1em 0}.faith-large .faith-prose{font-size:1.25rem}
+.faith-kệ{border:1px solid var(--edge);outline:1px solid #a68a5360;outline-offset:-6px;padding:24px 12px;text-align:center;background:radial-gradient(ellipse at top,#51422c80,transparent 65%),#1e241d}
+.faith-kệ p{font:500 clamp(.98rem,2.5vw,1.5rem)/2 var(--serif);color:var(--paper);margin:12px 0}.faith-han{font-size:1.6rem}
+.faith-reflect{border:1px solid var(--edge);padding:18px;background:#20241d;margin-top:20px}
+#faith-question{font-family:var(--serif);font-size:1.2rem;line-height:1.7;color:var(--gold)}
+@media(max-width:700px){.faith-principles,.faith-levels{grid-template-columns:repeat(2,minmax(0,1fr))}.faith-toc{grid-template-columns:1fr}.faith-section{margin:28px 0}.faith-chapter summary{padding:12px}.faith-prose{font-size:1rem}.faith-hero-actions a{flex:1;text-align:center}}
+@media(max-width:380px){.faith-principles,.faith-levels{grid-template-columns:1fr}}
+@media print{.faith-section,.faith-principles article,.faith-levels article,.faith-chapter,.faith-prose,.faith-kệ,.faith-verse{background:#fff;color:#111;box-shadow:none}.faith-reading-tools,.faith-toc{display:none}}

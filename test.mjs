@@ -50,3 +50,11 @@ for(const name of ['index.html','style.css','app.mjs','catalog.mjs','labels.mjs'
 for(const word of ['Việt','Dịch','Huyền','Giải','Cửu','Đồ','Lạc','Thư','Nguyễn','Trường','ắ','ặ','ễ','ợ','Đ','đ']) assert.equal(word.normalize('NFD').normalize('NFC'),word)
 assert.ok(readFileSync(new URL('index.html',import.meta.url),'utf8').includes('fonts.googleapis.com/css2?family=Noto+Sans'))
 console.log('OK · UTF-8 / NFC · Google Noto · Vietnamese canonical equivalence')
+
+const faithHtml=readFileSync(new URL('index.html',import.meta.url),'utf8');
+for(const id of ['dao','huyen-su','huyen-ke','tu-duong','cuu-huyen','maps','tam-tai','vttc','legacy']) assert.ok(faithHtml.includes('id="'+id+'"'),id);
+assert.equal((faithHtml.match(/class="faith-chapter" id="thien-/g)||[]).length,12);
+assert.ok(faithHtml.includes('越易玄解'));
+assert.ok(faithHtml.includes('faith.mjs?v=1'));
+const faithJs=readFileSync(new URL('faith.mjs',import.meta.url),'utf8');assert.equal(faithJs,faithJs.normalize('NFC'));assert.ok(!faithJs.includes(String.fromCodePoint(0xfffd)));
+console.log('OK · devotional site · 12 chapters · 9 required sections · NFC');
