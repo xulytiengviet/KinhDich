@@ -1,4 +1,4 @@
-# Kinh Dịch · Bàn quẻ và phòng thực nghiệm tam phân
+# Việt Dịch Huyền Giải · Cửu Huyền 81 quẻ
 
 [Truy cập bàn quẻ](https://xulytiengviet.github.io/KinhDich/). Chọn một trong 64 quẻ theo thứ tự Văn Vương, gieo sáu hào bằng ba đồng xu, hoặc nhập mã hai ký hiệu để khảo sát các quẻ tương thích. Câu hỏi chiêm nghiệm là lời biên soạn cho trang.
 
@@ -23,3 +23,26 @@ Tái tạo labels.mjs từ [B27 tại commit f2aa247](https://github.com/xulytie
 - [64 quẻ, hào và nội/ngoại quái](https://toea.com/i-ching-hexagrams).
 - [S.-C. Chiou và R. Krishnamurti, Unraveling Feng Shui](https://www.andrew.cmu.edu/course/48-747/subFrames/readings/Chiou%26Krishnamurti.UnravelingFengShui.pdf), mục 2.2.1, hình Hà Đồ và Lạc Thư.
 - [dendrite, mleku](https://git.nostrdev.com/mleku/dendrite) là đầu mối cho ý tưởng trit trung gian theo mô tả người dùng cung cấp. Máy chủ từ chối truy cập lúc triển khai. Lõi trong kho này được viết độc lập.
+
+## VTTC v0.2 — Lý thuyết Dịch học tam phân Việt
+
+[Phòng thực nghiệm VTTC](https://xulytiengviet.github.io/KinhDich/#vttc) triển khai một mô hình hiện đại lấy cảm hứng Tam Tài và mỹ thuật Đông Sơn, không khẳng định đã phục dựng thuật toán cổ. Giả thuyết người Việt cổ đóng góp vào tiền Dịch cần được đối chứng với văn bản, niên đại và tuyến truyền bá.
+
+- Lõi `vttc.mjs`: T={−1,0,+1}; M(x,y)=(bal(x+y),bal(y−x)); M⁸=I trong F₃². Phép biến đổi mở rộng giữ nguyên trit tầng z. M và M⁻¹ khả nghịch.
+- Hàm loShu(x,y)=5+3a+b với (a,b)=M(x,y), x tăng sang phải và y tăng lên trên. Khác với quy ước hàng/cột trực tiếp của bàn quẻ, đây là ánh xạ đại số riêng của VTTC.
+- encode/decode tương thích thứ tự chỉ số Base27 hiện có; 27 bộ ba, 729 bộ sáu; 8/64 trạng thái cổ điển. CRT108 bảo toàn cả hai phần dư modulo 4 và 27.
+- `node test.mjs` kiểm tra cả mô hình cũ và bảy nhóm kiểm chứng VTTC, bao gồm toàn bộ 729 trạng thái và 108 mã CRT. Không cần thư viện.
+- Giao diện: SVG mặt trời 14 tia, chim và vành đồng tâm cách điệu; không phải bản sao trống Ngọc Lũ. Bảng màu đồng cổ/sơn son, lưới thích ứng, điều hướng bàn phím, mục tiêu chạm từ 44px, hỗ trợ giảm chuyển động và in chuyên đề.
+
+Nguồn đối chiếu: [Ng (2003), Dịch học cuối đời Nguyễn](https://research.cuhk.edu.hk/en/publications/yijing-scholarship-in-late-nguyen-vietnam-a-study-of-le-van-ngus--2/); [Bảo tàng Lịch sử Quốc gia, trống Ngọc Lũ](https://vnmh.com.vn/en/Articles/1004/13749/the-ngoc-lu-drum-lsb-5722.html); [Hon, Chinese Philosophy of Change](https://plato.stanford.edu/entries/chinese-change/). Danh mục APA và giới hạn chứng cứ nằm trong chuyên đề.
+
+## Cửu Huyền v1.0 — hệ 81 quẻ
+
+Giao diện chính: [Ma trận Cửu Huyền](https://xulytiengviet.github.io/KinhDich/#cuu-huyen). Kho 64 quẻ sáu hào được giữ trong mục đối chiếu cổ điển.
+
+- T = {−1, 0, +1}; một cung là cặp trit; hai cung là bốn trit. Có 3⁴ = 9² = 81 trạng thái. Đây là mô hình mới, không phải 64 quẻ cộng 17 quẻ hay văn bản cổ được phát hiện.
+- H(a,b) = 5+3a+b. Q(o,i) = 9(o−1)+i. Q−41 = 27a+9b+3c+d. Tâm CH-41; đối tâm 82−Q; đổi nội/ngoại hoán vị hai cặp trit.
+- Ma phương ghép: A[3r+u][3c+v]=9(L[r][c]−1)+L[u][v]. L=[[4,9,2],[3,5,7],[8,1,6]]. Mọi hàng, cột và hai đường chéo có tổng 369, đối tâm tổng 82. Bố cục thứ tự chỉ là bảng tra, không phải ma phương.
+- `cuuhuyen.mjs` chứa bộ mã hóa/giải mã, ma trận, thông tin cung và 7 nhóm kiểm thử; `node test.mjs` chạy đồng thời các kiểm thử cũ và mới.
+- Các tên phương/quái mượn phối vị Hậu thiên để đối chiếu. Trung cung bổ sung là quy ước của dự án. Mã CH không phải số quẻ Văn Vương hoặc số thứ tự Thái Huyền kinh.
+- Tham khảo: Viên Như (2019, October 28). [Nguồn gốc Dịch học: Trung hay Việt](https://nghiencuulichsu.com/2019/10/28/nguon-goc-dich-hoc-trung-hay-viet/). Nghiên cứu Lịch sử. Đây là giả thuyết diễn giải, không phải bằng chứng độc lập về nguồn gốc. Đối chứng lịch sử: [Yang Xiong, Internet Encyclopedia of Philosophy](https://iep.utm.edu/yangxion/) và Yang (1993), *The Canon of Supreme Mystery* (M. Nylan, Trans.), SUNY Press; Thái Huyền kinh có 81 hình bốn vạch tam phân.
