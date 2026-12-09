@@ -31,3 +31,7 @@ assert.equal(labels.length,64)
 assert.ok(labels.every(x=>/^[a-z ]+$/.test(x.cvss)))
 assert.throws(()=>decode(27));assert.throws(()=>digit([0,1,2]))
 console.log('OK · 64 quẻ · 729 mã · 4096 phép biến · Hà Đồ/Lạc Thư · 64 nhãn')
+
+import {selfTest as verifyVTTC} from './vttc.mjs'
+for(const test of verifyVTTC()) assert.ok(test.pass,test.name)
+console.log('OK · VTTC algebra · 7 verification groups')
