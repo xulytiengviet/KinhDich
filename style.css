@@ -142,3 +142,41 @@ footer{position:relative;padding:32px 0}
 @media(max-width:360px){header,main,footer{width:calc(100% - 16px)}.hero{padding:24px 15px}#catalog{grid-template-columns:1fr}#vttc-lab .lab-select label{min-width:75px}}
 @media(prefers-reduced-motion:reduce){:root{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
 @media print{body{background:#fff;color:#111}header,footer,.hero,#vttc-lab button,.skip-link{display:none!important}main{width:100%}#tam-tai,#tam-tai .tt-card,#tam-tai .tt-formula,#vttc-lab{background:white;color:#111;box-shadow:none}a{color:#111}h2,h3,h4,#tam-tai .tt-kicker,#tam-tai .tt-card strong{color:#111!important}}
+
+/* Việt Dịch Huyền Giải — Cửu Huyền 9 × 9 */
+#cuu-huyen{scroll-margin-top:20px;margin:36px 0 55px;padding-top:24px;border-top:1px solid var(--edge)}
+.ch-lead{max-width:74ch;color:var(--muted)}
+.ch-layout{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:clamp(14px,2.5vw,30px);align-items:start;margin:24px 0}
+.ch-panel{padding:clamp(12px,2.4vw,26px);min-width:0;border:1px solid var(--edge);background:linear-gradient(140deg,#302e23,var(--panel) 80%);box-shadow:0 8px 24px #0002}
+.ch-panel h3{margin:0 0 10px;color:var(--gold)}
+.ch-controls{display:flex;flex-wrap:wrap;align-items:end;gap:10px;margin:14px 0}
+.ch-controls label{display:grid;gap:4px;flex:1;min-width:100px}
+.ch-table-wrap{overflow:auto;max-width:100%;padding:3px;overscroll-behavior-inline:contain}
+.ch-table{border-collapse:collapse;width:100%;min-width:414px;table-layout:fixed;font-variant-numeric:tabular-nums}
+.ch-table th,.ch-table td{padding:0;text-align:center;border:1px solid #756344}
+.ch-table td{background:#25291f}.ch-table td:nth-child(3n){border-right:2px solid #c6a36a}
+.ch-table tr:nth-child(3n) td{border-bottom:2px solid #c6a36a}
+.ch-table button{display:block;width:100%;min-height:44px;aspect-ratio:1.12;padding:1px;border:0;border-radius:0;color:var(--paper);background:transparent;font-size:clamp(.8rem,1.4vw,1.05rem);font-weight:600}
+.ch-table button:hover{background:#655239;color:#fff4d9}
+.ch-table button[aria-pressed=true]{background:#9d4935;color:#fff8e6;box-shadow:inset 0 0 0 2px #f4d9a6}
+.ch-table button[data-center=true]:not([aria-pressed=true]){background:#51452e;color:#ffe4ad}
+.ch-table button[data-opposite=true]:not([aria-pressed=true]){box-shadow:inset 0 0 0 2px #9dba9a}
+.ch-cung{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px;max-width:300px;margin:12px auto}
+.ch-cung div{padding:8px 3px;border:1px solid #8b7752;text-align:center;font-size:.8rem}
+.ch-cung b{display:block;color:var(--gold);font-size:1.2rem}
+.ch-cung div:nth-child(5){background:#59482d}
+.ch-glyph{width:112px;display:grid;gap:8px;margin:14px auto 20px}
+.ch-glyph span{height:8px;background:var(--gold);display:block}
+.ch-glyph .ch-neg{background:linear-gradient(90deg,var(--gold) 0 43%,transparent 43% 57%,var(--gold) 57%)}
+.ch-glyph .ch-zero{background:linear-gradient(90deg,var(--gold) 0 27%,transparent 27% 36%,var(--gold) 36% 64%,transparent 64% 73%,var(--gold) 73%)}
+.ch-glyph span:nth-child(3){margin-top:9px}
+.ch-facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:18px 0}
+.ch-facts div{border:1px solid var(--edge);padding:10px}.ch-facts b{display:block;font-size:1.4rem;color:var(--gold)}
+.ch-formula{border-left:2px solid var(--gold);background:#23271f;padding:12px;line-height:1.8;overflow-wrap:anywhere}
+.ch-note{font-size:.85rem;color:var(--muted)}
+.ch-legacy{margin:28px 0}.ch-legacy summary{padding:9px 0;font-weight:600}
+.ch-actions{display:flex;flex-wrap:wrap;gap:8px}.ch-actions button{flex:1;min-width:100px}
+.ch-status{color:#b8d3aa;font-size:.9rem}
+@media(max-width:850px){.ch-layout{grid-template-columns:1fr}.ch-table{max-width:660px;margin:auto}}
+@media(max-width:480px){.ch-panel{padding:10px}.ch-table{min-width:396px}.ch-table button{min-height:44px}.ch-controls{gap:6px}.ch-facts div{padding:8px}}
+@media print{#cuu-huyen,.ch-panel,.ch-formula{color:#111;background:#fff;box-shadow:none}.ch-table td,.ch-table button{background:#fff!important;color:#111!important}.ch-table-wrap{overflow:visible}.ch-controls,.ch-actions{display:none}}
